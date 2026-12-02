@@ -1,0 +1,492 @@
+.stApp {
+    background: radial-gradient(ellipse at 50% 0%, #193631 0%, #101b33 52%);
+    color: #f5ead3;
+}
+
+.stMainBlockContainer {
+    max-width: 48rem;
+    padding-top: 2.25rem;
+    padding-bottom: 2.5rem;
+}
+
+.stMainBlockContainer::before {
+    display: block;
+    height: 1px;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(90deg, transparent, #b58f50 20%, #b58f50 80%, transparent);
+    content: "";
+}
+
+.stApp :is(h1, h2, h3, h4) {
+    color: #f3d183;
+    overflow-wrap: anywhere;
+}
+
+.stApp .stCaptionContainer p,
+.stApp .stText {
+    color: #ded9cc;
+    overflow-wrap: anywhere;
+}
+
+.stApp button {
+    min-height: 2.75rem;
+    border-radius: 0.35rem;
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.stApp button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.stApp button:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+.stApp button[kind="primary"],
+.stApp button[kind="primaryFormSubmit"] {
+    background: #edca78;
+    border-color: #edca78;
+    color: #151e32;
+}
+
+.stApp .stText pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.stApp [data-testid="stHeader"] {
+    background: #101b33;
+}
+
+.st-key-status_card {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #a88448;
+    border-radius: 0.25rem;
+    background: #162542;
+    box-shadow: inset 0 0 0 3px #101b33, 0 4px 0 #0a1326;
+}
+
+/* キーの付いたコンテナごとに、ゲージの塗りだけを変える。 */
+.st-key-hp_gauge [role="progressbar"] > div > div:last-child {
+    background-color: #47d18b;
+}
+
+.st-key-mp_gauge [role="progressbar"] > div > div:last-child {
+    background-color: #57afff;
+}
+
+.st-key-adventure_log {
+    padding: 0.875rem 1rem;
+    border-left: 3px solid #c59b54;
+    background: #111e37;
+}
+
+.st-key-adventure_log [data-testid="stText"],
+.st-key-adventure_log [data-testid="stText"] * {
+    color: #fff4dc;
+}
+
+.st-key-adventure_log [data-testid="stText"] {
+    line-height: 1.6;
+}
+
+[class*="st-key-item_art_"] img,
+[class*="st-key-shop_art_"] img {
+    image-rendering: pixelated;
+}
+
+.st-key-ending_card {
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #a88448;
+    background: #162542;
+}
+
+.st-key-adventure_log [data-testid="stText"] {
+    padding: 0.35rem 0.55rem;
+    border-left: 1px solid #74603e;
+    background: #172844;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rpg-title {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #a88448;
+    background: #0b1529;
+    image-rendering: pixelated;
+}
+
+.rpg-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    width: min(100%, 36rem, max(16rem, 72dvh));
+    margin: 0 auto;
+    border: 2px solid #a88448;
+    background: radial-gradient(ellipse at 50% 75%, #25385e, #0b1529 72%);
+    box-shadow: 0 4px 0 #090f20, 0 12px 28px #080f2477;
+}
+
+.rpg-stage::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: radial-gradient(circle at 72% 26%, #f7d58a33, transparent 18%);
+    pointer-events: none;
+    content: "";
+}
+
+.rpg-stage img {
+    position: absolute;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.rpg-backdrop {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rpg-stage::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(0deg, #080f24c2, transparent 36%);
+    pointer-events: none;
+    content: "";
+}
+
+.rpg-hero,
+.rpg-subject {
+    z-index: 2;
+    bottom: calc(11% - var(--foot-padding, 0%));
+    width: auto;
+    max-width: none;
+    filter: drop-shadow(0 3px 0 #070d1c);
+}
+
+.rpg-hero {
+    left: 8%;
+}
+
+.rpg-subject {
+    right: 4%;
+}
+
+.rpg-mirrored {
+    transform: scaleX(-1);
+}
+
+.rpg-boss-stage .rpg-strike {
+    --attack-distance: 38%;
+}
+
+.rpg-effects {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+}
+
+.rpg-strike {
+    position: absolute;
+    bottom: 28%;
+    left: 0;
+    width: 100%;
+    height: 13%;
+    opacity: 0;
+    animation: rpg-strike-right 340ms ease-out;
+}
+
+.rpg-strike::before {
+    position: absolute;
+    left: 24%;
+    width: 17%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #ffd36a 60%, #fff8d6);
+    clip-path: polygon(0 75%, 100% 0, 76% 70%);
+    content: "";
+}
+
+.rpg-fire::before {
+    background: linear-gradient(90deg, transparent, #f0502b 45%, #ffdc73 85%, #fff8dd);
+    clip-path: polygon(0 50%, 67% 8%, 88% 14%, 100% 50%, 88% 86%, 67% 92%);
+}
+
+.rpg-counter {
+    animation: rpg-strike-left 340ms 300ms ease-out;
+}
+
+.rpg-counter::before {
+    left: 64%;
+    background: linear-gradient(270deg, transparent, #e96aaf 65%, #ffe1f5);
+    clip-path: polygon(100% 75%, 0 0, 24% 70%);
+}
+
+@keyframes rpg-strike-right {
+    0% { opacity: 0; transform: translateX(0); }
+    22% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(var(--attack-distance, 48%)); }
+}
+
+@keyframes rpg-strike-left {
+    0% { opacity: 0; transform: translateX(0); }
+    22% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-49%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rpg-strike {
+        animation: none;
+    }
+}
+
+.rpg-stage figcaption {
+    position: absolute;
+    z-index: 3;
+    top: 0.4rem;
+    left: 0.4rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #a88448;
+    background: #101b33;
+    color: #fff4dc;
+    font-size: clamp(0.75rem, 2.8vw, 0.95rem);
+}
+
+.stApp:has(.st-key-title_layout) .stMainBlockContainer {
+    max-width: 66rem;
+}
+
+.stApp [data-testid="stAppDeployButton"] {
+    display: none;
+}
+
+.st-key-adventure_setup,
+.st-key-message_window,
+.st-key-action_panel {
+    border: 1px solid #9c804b;
+    padding: 0.65rem 0.85rem;
+    background: #152740;
+    box-shadow: inset 0 0 0 2px #101b33;
+}
+
+.st-key-adventure_setup {
+    background: linear-gradient(145deg, #1b3537, #152740);
+    box-shadow: inset 0 0 0 2px #101b33, 0 8px 24px #080f2466;
+}
+
+.st-key-message_window {
+    border-left: 3px solid #e0b86e;
+    background: linear-gradient(90deg, #1a3031, #172c32);
+}
+
+.st-key-message_window [data-testid="stCaptionContainer"] p {
+    color: #f3d183;
+    font-weight: 700;
+}
+
+.st-key-message_window [data-testid="stText"] {
+    color: #fff4dc;
+    white-space: pre-wrap;
+}
+
+.stApp :is(.st-key-status_card, .st-key-message_window, .st-key-action_panel) [data-testid="stVerticalBlock"] {
+    gap: 0.35rem;
+}
+
+.st-key-status_card h3,
+.st-key-action_panel h3 {
+    padding-top: 0;
+    padding-bottom: 0.15rem;
+}
+
+.st-key-adventure_setup button[kind="primary"] {
+    min-height: 3.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.rpg-job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.rpg-job {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 4.4rem;
+    padding: 0.2rem;
+    border: 1px solid #526259;
+    background: #102233;
+    color: #ded9cc;
+    font-size: 0.875rem;
+    text-align: center;
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.rpg-job:hover {
+    transform: translateY(-2px);
+    border-color: #b58f50;
+}
+
+.rpg-job[data-selected="true"] {
+    border-color: #efcb7d;
+    background: #2b3d36;
+    box-shadow: inset 0 0 0 1px #efcb7d;
+    color: #ffdf9a;
+}
+
+.rpg-job-image {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+}
+
+@media (max-width: 640px) {
+    .stMainBlockContainer {
+        padding-top: 2.25rem;
+        padding-inline: 0.75rem;
+    }
+
+    .stMainBlockContainer::before {
+        margin-bottom: 0.45rem;
+    }
+
+    .st-key-title_layout .rpg-title {
+        max-width: 24rem;
+        margin-inline: auto;
+    }
+
+    .stApp :is(.st-key-resource_gauges, .st-key-progress_gauges, .st-key-action_panel) [data-testid="stHorizontalBlock"] {
+        gap: 0.45rem;
+        flex-wrap: wrap;
+    }
+
+    .stApp :is(.st-key-resource_gauges, .st-key-progress_gauges, .st-key-action_panel) [data-testid="stColumn"] {
+        flex: 1 1 calc(50% - 0.45rem);
+        min-width: min(100%, 7rem);
+    }
+
+    .st-key-adventure_setup,
+    .st-key-message_window,
+    .st-key-action_panel,
+    .st-key-status_card {
+        border-radius: 0.35rem;
+    }
+
+    .rpg-job-grid {
+        gap: 0.25rem;
+    }
+
+    .rpg-job {
+        min-height: 4rem;
+        font-size: 0.78rem;
+    }
+}
+
+/* 探索画面の調整は専用コンテナの中だけに適用する。 */
+.stApp:has(.st-key-exploration_screen) .stMainBlockContainer {
+    max-width: 49rem;
+    padding-block: 2.75rem 1.25rem;
+}
+
+.st-key-exploration_screen [data-testid="stVerticalBlock"] {
+    gap: 0.42rem;
+}
+
+.st-key-exploration_screen h1 {
+    padding: 0;
+    font-size: clamp(1.15rem, 4vw, 1.6rem);
+}
+
+.st-key-exploration_screen h3 {
+    padding: 0 0 0.2rem;
+    font-size: 1rem;
+}
+
+.st-key-field_status,
+.st-key-field_route,
+.st-key-exploration_screen .st-key-message_window {
+    padding: 0.45rem 0.75rem;
+    border: 3px double #cc9f54;
+    background: #14213b;
+}
+
+.st-key-field_identity [data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+}
+
+.st-key-field_identity [data-testid="stColumn"]:first-child {
+    flex: 0 0 3.25rem;
+    min-width: 0;
+}
+
+.st-key-field_identity [data-testid="stColumn"]:last-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.field-portrait {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #967346;
+    background: #0c182d;
+    image-rendering: pixelated;
+}
+
+.st-key-exploration_screen [data-testid="stProgress"] > div:first-child {
+    padding-bottom: 0.15rem;
+}
+
+.st-key-field_status .st-key-hp_gauge [role="progressbar"] > div > div > div {
+    background-color: #47d18b;
+}
+
+.st-key-field_status .st-key-mp_gauge [role="progressbar"] > div > div > div {
+    background-color: #57afff;
+}
+
+.st-key-field_art .rpg-stage {
+    border: 3px double #cc9f54;
+}
+
+.st-key-field_controls :is(button[kind="secondary"], button[data-testid="stPopoverButton"]) {
+    border: 3px double #bc8f4b;
+    background: linear-gradient(#234267, #152642);
+    color: #fff1c9;
+}
+
+.st-key-field_controls button[kind="primary"] {
+    border: 3px double #ffe09d;
+}
+
+.st-key-field_controls button:focus-visible {
+    outline: 2px solid #fff0be;
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .stApp:has(.st-key-exploration_screen) .stMainBlockContainer {
+        padding-inline: 0.75rem;
+    }
+
+    .st-key-field_controls [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap;
+        gap: 0.4rem;
+    }
+
+    .st-key-field_controls [data-testid="stColumn"] {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}

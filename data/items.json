@@ -1,0 +1,4 @@
+{
+  "potion": {"name": "回復薬", "stat": "hp", "amount": 14, "price": 5},
+  "ether": {"name": "MP回復薬", "stat": "mp", "amount": 8, "price": 5}
+}
